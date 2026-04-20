@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MicroPro — Plateforme de micro-services freelance : design, développement, marketing et plus">
+  <title>MicroPro — Services Freelance en ligne</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════ -->
+<header class="header" id="mainHeader">
+  <nav class="navbar">
+
+    <!-- Logo -->
+    <a href="index.html" class="logo">
+      <div class="logo-icon">⚡</div>
+      <span>MicroPro</span>
+    </a>
+
+    <!-- Barre de recherche -->
+    <div class="search-bar">
+      <input type="search" id="searchInput"
+        placeholder="Rechercher un service..."
+        autocomplete="off">
+      <button class="search-btn" onclick="doSearch()">🔍 Chercher</button>
+    </div>
+
+    <!-- Liens nav -->
+    <div class="nav-links">
+      <a href="#categories" class="nav-link" data-i18n="nav.explore">Explorer</a>
+      <a href="#sellers" class="nav-link" data-i18n="nav.sellers">Vendeurs</a>
+      <a href="#how" class="nav-link" data-i18n="nav.how">Comment ça marche</a>
+    </div>
+
+    <!-- Sélecteurs -->
+    <div class="nav-selectors">
+      <!-- Langue -->
+      <button class="selector-btn" onclick="toggleLangMenu(this)" id="langBtn">
+        <span id="currentFlag">🇫🇷</span>
+        <span id="currentLang">FR</span> ▾
+      </button>
+      <div class="dropdown" id="langMenu">
+        <div class="dropdown-item" onclick="setLang('fr','🇫🇷','FR','ltr')"><span class="icon">🇫🇷</span> Français</div>
+        <div class="dropdown-item" onclick="setLang('en','🇬🇧','EN','ltr')"><span class="icon">🇬🇧</span> English</div>
+        <div class="dropdown-item" onclick="setLang('ar','🇸🇦','AR','rtl')"><span class="icon">🇸🇦</span> العربية</div>
+        <div class="dropdown-item" onclick="setLang('tr','🇹🇷','TR','ltr')"><span class="icon">🇹🇷</span> Türkçe</div>
+      </div>
+
+      <!-- Devise -->
+      <button class="selector-btn" onclick="toggleCurrMenu(this)" id="currBtn">
+        <span id="currentCurrSym">$</span>
+        <span id="currentCurr">USD</span> ▾
+      </button>
+      <div class="dropdown" id="currMenu">
+        <div class="dropdown-item" onclick="setCurr('USD','$',1)">$ Dollar US</div>
+        <div class="dropdown-item" onclick="setCurr('EUR','€',0.92)">€ Euro</div>
+        <div class="dropdown-item" onclick="setCurr('TND','DT',3.08)">DT Dinar Tunisien</div>
+        <div class="dropdown-item" onclick="setCurr('TRY','₺',32.5)">₺ Lire Turque</div>
+        <div class="dropdown-item" onclick="setCurr('KWD','KD',0.308)">KD Dinar Koweïtien</div>
+        <div class="dropdown-item" onclick="setCurr('SAR','SR',3.75)">SR Riyal Saoudien</div>
+        <div class="dropdown-item" onclick="setCurr('MAD','MAD',10.1)">MAD Dirham Marocain</div>
+        <div class="dropdown-item" onclick="setCurr('GBP','£',0.793)">£ Livre Sterling</div>
+        <div class="dropdown-item" onclick="setCurr('DZD','DA',134.8)">DA Dinar Algérien</div>
+        <div class="dropdown-item" onclick="setCurr('AED','AED',3.673)">AED Dirham EAU</div>
+      </div>
+    </div>
+
+    <!-- User -->
+    <div class="user-menu" id="userMenuWrap">
+      <!-- Non connecté -->
+      <div class="flex gap-4" id="guestBtns">
+        <button class="btn btn-ghost btn-sm" onclick="openModal('login')" data-i18n="nav.login">Se connecter</button>
+        <button class="btn btn-primary btn-sm" onclick="openModal('register')" data-i18n="nav.register">S'inscrire</button>
+      </div>
+      <!-- Connecté (caché par défaut) -->
+      <div id="userMenu" class="hidden">
+        <button class="avatar-btn" onclick="toggleUserMenu()" id="avatarBtn">A</button>
+        <div class="dropdown" id="userDropdown">
+          <div class="dropdown-item" onclick="showPage('profile')"><span class="icon">👤</span> <span data-i18n="menu.profile">Mon profil</span></div>
+          <div class="dropdown-item" onclick="showPage('orders')"><span class="icon">📦</span> <span data-i18n="menu.orders">Mes commandes</span></div>
+          <div class="dropdown-item" onclick="showPage('messages')"><span class="icon">💬</span> <span data-i18n="menu.messages">Messages</span></div>
+          <div class="dropdown-item" onclick="showPage('wallet')"><span class="icon">💰</span> <span data-i18n="menu.wallet">Portefeuille</span></div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" onclick="showPage('publish')"><span class="icon">➕</span> <span data-i18n="menu.publish">Publier un service</span></div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" style="color:var(--danger)" onclick="logout()"><span class="icon">🚪</span> <span data-i18n="menu.logout">Déconnexion</span></div>
+        </div>
+      </div>
+    </div>
+
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section class="hero" id="heroSection">
+  <div class="hero-bg"></div>
+  <!-- Particules décoratives -->
+  <div id="particles"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge fade-up">
+      ✨ <span data-i18n="hero.badge">La marketplace des talents indépendants</span>
+    </div>
+    <h1 class="fade-up fade-up-1">
+      <span data-i18n="hero.title1">Trouvez le service</span><br>
+      <span data-i18n="hero.title2">parfait pour votre projet</span>
+    </h1>
+    <p class="fade-up fade-up-2" data-i18n="hero.sub">
+      Design, code, marketing, rédaction... Des milliers de freelances qualifiés prêts à travailler pour vous. Paiement sécurisé, livraison garantie.
+    </p>
+    <div class="hero-cta fade-up fade-up-3">
+      <button class="btn btn-primary btn-lg" onclick="scrollTo('#categories')" data-i18n="hero.cta1">🚀 Explorer les services</button>
+      <button class="btn btn-outline btn-lg" onclick="openModal('register')" data-i18n="hero.cta2">Devenir vendeur</button>
+    </div>
+    <div class="hero-stats fade-up fade-up-4">
+      <div class="stat-item"><div class="stat-num" data-count="12400">12K+</div><div class="stat-label" data-i18n="stat.services">Services actifs</div></div>
+      <div class="stat-item"><div class="stat-num" data-count="8700">8K+</div><div class="stat-label" data-i18n="stat.sellers">Vendeurs vérifiés</div></div>
+      <div class="stat-item"><div class="stat-num" data-count="52000">52K+</div><div class="stat-label" data-i18n="stat.orders">Commandes réalisées</div></div>
+      <div class="stat-item"><div class="stat-num">4.9⭐</div><div class="stat-label" data-i18n="stat.rating">Note moyenne</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CATÉGORIES
+══════════════════════════════════════════════ -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag" data-i18n="cat.tag">Catégories</div>
+      <h2 class="section-title" data-i18n="cat.title">Explorer par domaine</h2>
+      <p class="section-sub" data-i18n="cat.sub">Des milliers de services dans toutes les spécialités</p>
+    </div>
+    <div class="categories-grid" id="categoriesGrid">
+      <!-- Injecté par JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     SERVICES EN VEDETTE
+══════════════════════════════════════════════ -->
+<section class="section" id="featured" style="background:var(--bg2); margin:0;">
+  <div class="container">
+    <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+      <div>
+        <div class="section-tag" data-i18n="feat.tag">En vedette</div>
+        <h2 class="section-title" data-i18n="feat.title">Services populaires</h2>
+      </div>
+      <div class="filters-bar" style="padding:0;border:none;margin:0;">
+        <button class="filter-chip active" data-cat="all" onclick="filterGigs(this,'all')" data-i18n="filter.all">Tous</button>
+        <button class="filter-chip" data-cat="design" onclick="filterGigs(this,'design')" data-i18n="filter.design">Design</button>
+        <button class="filter-chip" data-cat="dev" onclick="filterGigs(this,'dev')" data-i18n="filter.dev">Dev Web</button>
+        <button class="filter-chip" data-cat="marketing" onclick="filterGigs(this,'marketing')" data-i18n="filter.marketing">Marketing</button>
+        <button class="filter-chip" data-cat="video" onclick="filterGigs(this,'video')" data-i18n="filter.video">Vidéo</button>
+        <select class="sort-select" onchange="sortGigs(this.value)">
+          <option value="popular" data-i18n="sort.popular">Plus populaires</option>
+          <option value="recent" data-i18n="sort.recent">Plus récents</option>
+          <option value="price_asc" data-i18n="sort.price_asc">Prix croissant</option>
+          <option value="price_desc" data-i18n="sort.price_desc">Prix décroissant</option>
+          <option value="rating" data-i18n="sort.rating">Mieux notés</option>
+        </select>
+      </div>
+    </div>
+    <div class="services-grid" id="gigsGrid">
+      <!-- Injecté par JS -->
+    </div>
+    <div class="text-center mt-8">
+      <button class="btn btn-outline btn-lg" onclick="loadMore()" data-i18n="feat.more">Voir tous les services →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     VENDEURS POPULAIRES
+══════════════════════════════════════════════ -->
+<section class="section" id="sellers">
+  <div class="container">
+    <div class="section-header center">
+      <div class="section-tag" data-i18n="sell.tag">Talents</div>
+      <h2 class="section-title" data-i18n="sell.title">Vendeurs populaires</h2>
+      <p class="section-sub" data-i18n="sell.sub">Des professionnels vérifiés et notés par la communauté</p>
+    </div>
+    <div class="grid-4" id="sellersGrid">
+      <!-- Injecté par JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     COMMENT ÇA MARCHE
+══════════════════════════════════════════════ -->
+<section class="section" id="how" style="background:var(--bg2);margin:0;">
+  <div class="container">
+    <div class="section-header center">
+      <div class="section-tag" data-i18n="how.tag">Simple & Rapide</div>
+      <h2 class="section-title" data-i18n="how.title">Comment ça marche ?</h2>
+    </div>
+    <div class="grid-3" id="howGrid">
+      <!-- Injecté par JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CONFIANCE
+══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header center">
+      <div class="section-tag" data-i18n="trust.tag">Sécurité</div>
+      <h2 class="section-title" data-i18n="trust.title">Pourquoi nous faire confiance ?</h2>
+    </div>
+    <div class="trust-grid" id="trustGrid">
+      <!-- Injecté par JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CTA VENDEUR
+══════════════════════════════════════════════ -->
+<section class="section" style="background:var(--bg2);margin:0;">
+  <div class="container text-center">
+    <div style="background:var(--grad-primary);border-radius:var(--radius-xl);padding:60px 40px;max-width:760px;margin:0 auto;position:relative;overflow:hidden;">
+      <div style="position:absolute;inset:0;background:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><circle cx=%22100%22 cy=%22100%22 r=%2280%22 fill=%22none%22 stroke=%22rgba(255,255,255,.08)%22 stroke-width=%222%22/></svg>') center/cover;"></div>
+      <div style="position:relative;z-index:1;">
+        <div style="font-size:3rem;margin-bottom:16px;">🚀</div>
+        <h2 style="font-size:2rem;font-weight:800;color:#fff;margin-bottom:14px;" data-i18n="cta.title">Commencez à gagner dès aujourd'hui</h2>
+        <p style="color:rgba(255,255,255,.8);margin-bottom:28px;font-size:1.05rem;" data-i18n="cta.sub">Créez votre profil vendeur, publiez vos services et rejoignez notre communauté de talents.</p>
+        <button class="btn btn-gold btn-lg" onclick="openModal('register')" data-i18n="cta.btn">Créer mon profil vendeur →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo" style="margin-bottom:14px;">
+        <div class="logo-icon" style="width:32px;height:32px;font-size:1rem;">⚡</div>
+        <span style="font-size:1.2rem;">MicroPro</span>
+      </a>
+      <p data-i18n="footer.about">La plateforme de micro-services qui connecte talents et entrepreneurs à travers le monde arabe, l'Europe et la Turquie.</p>
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <a class="btn btn-ghost btn-sm">🐦</a>
+        <a class="btn btn-ghost btn-sm">📘</a>
+        <a class="btn btn-ghost btn-sm">📸</a>
+        <a class="btn btn-ghost btn-sm">💼</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5 data-i18n="footer.explore">Explorer</h5>
+      <div class="footer-links" id="footerCats">
+        <!-- JS -->
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5 data-i18n="footer.company">Société</h5>
+      <div class="footer-links">
+        <a class="footer-link" data-i18n="footer.about_us">À propos</a>
+        <a class="footer-link" data-i18n="footer.blog">Blog</a>
+        <a class="footer-link" data-i18n="footer.careers">Carrières</a>
+        <a class="footer-link" data-i18n="footer.press">Presse</a>
+        <a class="footer-link" href="admin.php" data-i18n="footer.admin">Admin ⚙️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5 data-i18n="footer.support">Support</h5>
+      <div class="footer-links">
+        <a class="footer-link" data-i18n="footer.help">Centre d'aide</a>
+        <a class="footer-link" data-i18n="footer.contact">Contact</a>
+        <a class="footer-link" data-i18n="footer.terms">CGU</a>
+        <a class="footer-link" data-i18n="footer.privacy">Confidentialité</a>
+        <a class="footer-link" data-i18n="footer.fees">Nos tarifs</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2024 MicroPro. <span data-i18n="footer.rights">Tous droits réservés.</span></div>
+    <div class="currency-flags">
+      <span class="currency-flag">💵 USD</span>
+      <span class="currency-flag">💶 EUR</span>
+      <span class="currency-flag">🇹🇳 TND</span>
+      <span class="currency-flag">🇹🇷 TRY</span>
+      <span class="currency-flag">🇰🇼 KWD</span>
+      <span class="currency-flag">🇸🇦 SAR</span>
+      <span class="currency-flag">🇲🇦 MAD</span>
+      <span class="currency-flag">🇬🇧 GBP</span>
+      <span class="currency-flag">🇩🇿 DZD</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════
+     MODAL AUTH
+══════════════════════════════════════════════ -->
+<div class="modal-overlay" id="authModal" onclick="closeModalBg(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">Connexion</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <div class="modal-tab active" id="loginTab" onclick="switchTab('login')" data-i18n="tab.login">Connexion</div>
+      <div class="modal-tab" id="registerTab" onclick="switchTab('register')" data-i18n="tab.register">Inscription</div>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginForm">
+      <div class="form-group">
+        <label class="label" data-i18n="form.email">Email</label>
+        <input class="input" type="email" id="loginEmail" placeholder="vous@exemple.com">
+      </div>
+      <div class="form-group">
+        <label class="label" data-i18n="form.password">Mot de passe</label>
+        <input class="input" type="password" id="loginPass" placeholder="••••••••">
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:18px;">
+        <a style="font-size:.82rem;color:var(--primary-light);cursor:pointer;" data-i18n="form.forgot">Mot de passe oublié ?</a>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="doLogin()" data-i18n="form.login_btn">Se connecter</button>
+      <div style="text-align:center;margin-top:18px;font-size:.82rem;color:var(--text-muted);">
+        <span data-i18n="form.no_account">Pas encore de compte ?</span>
+        <a style="color:var(--primary-light);cursor:pointer;" onclick="switchTab('register')" data-i18n="form.sign_up">S'inscrire</a>
+      </div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="registerForm" class="hidden">
+      <div class="grid-2" style="gap:14px;margin-bottom:0;">
+        <div class="form-group">
+          <label class="label" data-i18n="form.firstname">Prénom</label>
+          <input class="input" type="text" id="regFirst" placeholder="Prénom">
+        </div>
+        <div class="form-group">
+          <label class="label" data-i18n="form.lastname">Nom</label>
+          <input class="input" type="text" id="regLast" placeholder="Nom">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="label" data-i18n="form.username">Nom d'utilisateur</label>
+        <input class="input" type="text" id="regUser" placeholder="mon_username">
+      </div>
+      <div class="form-group">
+        <label class="label" data-i18n="form.email">Email</label>
+        <input class="input" type="email" id="regEmail" placeholder="vous@exemple.com">
+      </div>
+      <div class="form-group">
+        <label class="label" data-i18n="form.password">Mot de passe</label>
+        <input class="input" type="password" id="regPass" placeholder="Minimum 8 caractères">
+      </div>
+      <div class="form-group">
+        <label class="label" data-i18n="form.role">Je veux :</label>
+        <select class="select" id="regRole">
+          <option value="buyer" data-i18n="role.buyer">Acheter des services</option>
+          <option value="seller" data-i18n="role.seller">Vendre mes services</option>
+          <option value="both" data-i18n="role.both">Les deux</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="doRegister()" data-i18n="form.register_btn">Créer mon compte</button>
+      <p style="font-size:.75rem;color:var(--text-dim);text-align:center;margin-top:12px;" data-i18n="form.terms_accept">
+        En vous inscrivant, vous acceptez nos Conditions d'utilisation et notre Politique de confidentialité.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toasts" id="toastContainer"></div>
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════ -->
+<script>
+/* ──────────────────────────────────────
+   TRADUCTIONS i18n
+────────────────────────────────────── */
+const TRANSLATIONS = {
+  fr: {
+    'nav.explore':'Explorer','nav.sellers':'Vendeurs','nav.how':'Comment ça marche',
+    'nav.login':'Se connecter','nav.register':"S'inscrire",
+    'menu.profile':'Mon profil','menu.orders':'Mes commandes','menu.messages':'Messages',
+    'menu.wallet':'Portefeuille','menu.publish':'Publier un service','menu.logout':'Déconnexion',
+    'hero.badge':'La marketplace des talents indépendants',
+    'hero.title1':'Trouvez le service','hero.title2':'parfait pour votre projet',
+    'hero.sub':'Design, code, marketing, rédaction... Des milliers de freelances qualifiés prêts à travailler pour vous.',
+    'hero.cta1':'🚀 Explorer les services','hero.cta2':'Devenir vendeur',
+    'stat.services':'Services actifs','stat.sellers':'Vendeurs vérifiés',
+    'stat.orders':'Commandes réalisées','stat.rating':'Note moyenne',
+    'cat.tag':'Catégories','cat.title':'Explorer par domaine','cat.sub':'Des milliers de services dans toutes les spécialités',
+    'feat.tag':'En vedette','feat.title':'Services populaires','feat.more':'Voir tous les services →',
+    'filter.all':'Tous','filter.design':'Design','filter.dev':'Dev Web','filter.marketing':'Marketing','filter.video':'Vidéo',
+    'sort.popular':'Plus populaires','sort.recent':'Plus récents','sort.price_asc':'Prix croissant','sort.price_desc':'Prix décroissant','sort.rating':'Mieux notés',
+    'sell.tag':'Talents','sell.title':'Vendeurs populaires','sell.sub':'Des professionnels vérifiés et notés',
+    'how.tag':'Simple & Rapide','how.title':'Comment ça marche ?',
+    'trust.tag':'Sécurité','trust.title':'Pourquoi nous faire confiance ?',
+    'cta.title':"Commencez à gagner dès aujourd'hui",'cta.sub':'Créez votre profil vendeur, publiez vos services.','cta.btn':'Créer mon profil vendeur →',
+    'footer.about':'La plateforme de micro-services qui connecte talents et entrepreneurs.',
+    'footer.explore':'Explorer','footer.company':'Société','footer.support':'Support',
+    'footer.about_us':'À propos','footer.blog':'Blog','footer.careers':'Carrières','footer.press':'Presse','footer.admin':'Admin ⚙️',
+    'footer.help':"Centre d'aide",'footer.contact':'Contact','footer.terms':'CGU','footer.privacy':'Confidentialité','footer.fees':'Nos tarifs',
+    'footer.rights':'Tous droits réservés.',
+    'tab.login':'Connexion','tab.register':'Inscription',
+    'form.email':'Email','form.password':'Mot de passe','form.forgot':'Mot de passe oublié ?',
+    'form.login_btn':'Se connecter','form.no_account':"Pas encore de compte ?",'form.sign_up':"S'inscrire",
+    'form.firstname':'Prénom','form.lastname':'Nom','form.username':"Nom d'utilisateur",
+    'form.role':'Je veux :','role.buyer':'Acheter des services','role.seller':'Vendre mes services','role.both':'Les deux',
+    'form.register_btn':'Créer mon compte','form.terms_accept':"En vous inscrivant, vous acceptez nos CGU.",
+    'price.from':'À partir de','order.btn':'Commander',
+    'how.step1.title':'Choisissez un service','how.step1.desc':'Parcourez des milliers de services dans toutes les catégories.',
+    'how.step2.title':'Commandez en sécurité','how.step2.desc':'Paiement sécurisé. Votre argent est retenu jusqu\'à livraison.',
+    'how.step3.title':'Recevez votre travail','how.step3.desc':'Le vendeur livre dans les délais. Vous validez et libérez le paiement.',
+    'trust.t1':'Paiement sécurisé','trust.d1':'Votre argent est protégé jusqu\'à validation de la livraison.',
+    'trust.t2':'Vendeurs vérifiés','trust.d2':'Tous nos vendeurs sont contrôlés et notés par la communauté.',
+    'trust.t3':'Support 24/7','trust.d3':'Notre équipe est disponible pour vous aider à tout moment.',
+    'trust.t4':'Garantie satisfait','trust.d4':'Remboursement complet si le service n\'est pas conforme.',
+    'search.placeholder':'Rechercher un service...',
+    'orders':'commandes',
+  },
+  en: {
+    'nav.explore':'Explore','nav.sellers':'Sellers','nav.how':'How it works',
+    'nav.login':'Log in','nav.register':'Sign up',
+    'menu.profile':'My profile','menu.orders':'My orders','menu.messages':'Messages',
+    'menu.wallet':'Wallet','menu.publish':'Post a service','menu.logout':'Log out',
+    'hero.badge':'The independent talent marketplace',
+    'hero.title1':'Find the perfect','hero.title2':'service for your project',
+    'hero.sub':'Design, code, marketing, writing... Thousands of qualified freelancers ready to work for you.',
+    'hero.cta1':'🚀 Explore services','hero.cta2':'Become a seller',
+    'stat.services':'Active services','stat.sellers':'Verified sellers',
+    'stat.orders':'Completed orders','stat.rating':'Average rating',
+    'cat.tag':'Categories','cat.title':'Explore by domain','cat.sub':'Thousands of services across all specialties',
+    'feat.tag':'Featured','feat.title':'Popular services','feat.more':'View all services →',
+    'filter.all':'All','filter.design':'Design','filter.dev':'Web Dev','filter.marketing':'Marketing','filter.video':'Video',
+    'sort.popular':'Most popular','sort.recent':'Most recent','sort.price_asc':'Price low to high','sort.price_desc':'Price high to low','sort.rating':'Best rated',
+    'sell.tag':'Talents','sell.title':'Top sellers','sell.sub':'Verified professionals rated by the community',
+    'how.tag':'Simple & Fast','how.title':'How does it work?',
+    'trust.tag':'Security','trust.title':'Why trust us?',
+    'cta.title':'Start earning today','cta.sub':'Create your seller profile, publish your services.','cta.btn':'Create my seller profile →',
+    'footer.about':'The micro-services platform connecting talents and entrepreneurs.',
+    'footer.explore':'Explore','footer.company':'Company','footer.support':'Support',
+    'footer.about_us':'About us','footer.blog':'Blog','footer.careers':'Careers','footer.press':'Press','footer.admin':'Admin ⚙️',
+    'footer.help':'Help center','footer.contact':'Contact','footer.terms':'Terms','footer.privacy':'Privacy','footer.fees':'Our fees',
+    'footer.rights':'All rights reserved.',
+    'tab.login':'Log in','tab.register':'Sign up',
+    'form.email':'Email','form.password':'Password','form.forgot':'Forgot password?',
+    'form.login_btn':'Log in','form.no_account':"Don't have an account?",'form.sign_up':'Sign up',
+    'form.firstname':'First name','form.lastname':'Last name','form.username':'Username',
+    'form.role':'I want to:','role.buyer':'Buy services','role.seller':'Sell my services','role.both':'Both',
+    'form.register_btn':'Create account','form.terms_accept':'By signing up, you agree to our Terms.',
+    'price.from':'Starting at','order.btn':'Order now',
+    'how.step1.title':'Choose a service','how.step1.desc':'Browse thousands of services across all categories.',
+    'how.step2.title':'Order securely','how.step2.desc':'Secure payment. Your money is held until delivery.',
+    'how.step3.title':'Receive your work','how.step3.desc':'Seller delivers on time. You approve and release payment.',
+    'trust.t1':'Secure payment','trust.d1':'Your money is protected until delivery is approved.',
+    'trust.t2':'Verified sellers','trust.d2':'All sellers are verified and rated by the community.',
+    'trust.t3':'24/7 support','trust.d3':'Our team is available to help you at any time.',
+    'trust.t4':'Satisfaction guarantee','trust.d4':'Full refund if the service is not as described.',
+    'search.placeholder':'Search for a service...','orders':'orders',
+  },
+  ar: {
+    'nav.explore':'استكشاف','nav.sellers':'البائعون','nav.how':'كيف يعمل',
+    'nav.login':'تسجيل الدخول','nav.register':'إنشاء حساب',
+    'menu.profile':'ملفي الشخصي','menu.orders':'طلباتي','menu.messages':'الرسائل',
+    'menu.wallet':'المحفظة','menu.publish':'نشر خدمة','menu.logout':'تسجيل الخروج',
+    'hero.badge':'منصة المواهب المستقلة',
+    'hero.title1':'اعثر على الخدمة','hero.title2':'المثالية لمشروعك',
+    'hero.sub':'تصميم، برمجة، تسويق... آلاف المستقلين المؤهلين جاهزون للعمل معك.',
+    'hero.cta1':'🚀 استكشف الخدمات','hero.cta2':'كن بائعاً',
+    'stat.services':'خدمات نشطة','stat.sellers':'بائعون موثقون',
+    'stat.orders':'طلبات مكتملة','stat.rating':'متوسط التقييم',
+    'cat.tag':'الفئات','cat.title':'استكشف حسب المجال','cat.sub':'آلاف الخدمات في جميع التخصصات',
+    'feat.tag':'مميز','feat.title':'خدمات شائعة','feat.more':'عرض جميع الخدمات ←',
+    'filter.all':'الكل','filter.design':'تصميم','filter.dev':'تطوير ويب','filter.marketing':'تسويق','filter.video':'فيديو',
+    'sort.popular':'الأكثر شيوعاً','sort.recent':'الأحدث','sort.price_asc':'السعر تصاعدي','sort.price_desc':'السعر تنازلي','sort.rating':'الأعلى تقييماً',
+    'sell.tag':'المواهب','sell.title':'أفضل البائعين','sell.sub':'محترفون موثقون ومقيّمون من المجتمع',
+    'how.tag':'بسيط وسريع','how.title':'كيف يعمل؟',
+    'trust.tag':'الأمان','trust.title':'لماذا تثق بنا؟',
+    'cta.title':'ابدأ الكسب اليوم','cta.sub':'أنشئ ملفك كبائع وانشر خدماتك.','cta.btn':'إنشاء ملف البائع ←',
+    'footer.about':'منصة الخدمات المصغرة التي تربط المواهب بالمشاريع.',
+    'footer.explore':'استكشاف','footer.company':'الشركة','footer.support':'الدعم',
+    'footer.about_us':'من نحن','footer.blog':'المدونة','footer.careers':'الوظائف','footer.press':'الصحافة','footer.admin':'الإدارة ⚙️',
+    'footer.help':'مركز المساعدة','footer.contact':'اتصل بنا','footer.terms':'الشروط','footer.privacy':'الخصوصية','footer.fees':'رسومنا',
+    'footer.rights':'جميع الحقوق محفوظة.',
+    'tab.login':'تسجيل الدخول','tab.register':'إنشاء حساب',
+    'form.email':'البريد الإلكتروني','form.password':'كلمة المرور','form.forgot':'نسيت كلمة المرور؟',
+    'form.login_btn':'تسجيل الدخول','form.no_account':"ليس لديك حساب؟",'form.sign_up':'سجّل الآن',
+    'form.firstname':'الاسم الأول','form.lastname':'اسم العائلة','form.username':'اسم المستخدم',
+    'form.role':'أريد:','role.buyer':'شراء الخدمات','role.seller':'بيع خدماتي','role.both':'كلاهما',
+    'form.register_btn':'إنشاء حساب','form.terms_accept':'بالتسجيل أنت توافق على شروطنا.',
+    'price.from':'يبدأ من','order.btn':'اطلب الآن',
+    'how.step1.title':'اختر خدمة','how.step1.desc':'تصفح آلاف الخدمات في جميع الفئات.',
+    'how.step2.title':'اطلب بأمان','how.step2.desc':'دفع آمن. يُحتجز مالك حتى التسليم.',
+    'how.step3.title':'استلم عملك','how.step3.desc':'يسلم البائع في الوقت المحدد. تعتمد وتُطلق الدفع.',
+    'trust.t1':'دفع آمن','trust.d1':'مالك محمي حتى اعتماد التسليم.',
+    'trust.t2':'بائعون موثقون','trust.d2':'جميع البائعين خاضعون للتحقق والتقييم.',
+    'trust.t3':'دعم 24/7','trust.d3':'فريقنا متاح لمساعدتك في أي وقت.',
+    'trust.t4':'ضمان الرضا','trust.d4':'استرداد كامل إذا لم تكن الخدمة مطابقة.',
+    'search.placeholder':'ابحث عن خدمة...','orders':'طلبات',
+  },
+  tr: {
+    'nav.explore':'Keşfet','nav.sellers':'Satıcılar','nav.how':'Nasıl çalışır',
+    'nav.login':'Giriş yap','nav.register':'Kayıt ol',
+    'menu.profile':'Profilim','menu.orders':'Siparişlerim','menu.messages':'Mesajlar',
+    'menu.wallet':'Cüzdan','menu.publish':'Hizmet yayınla','menu.logout':'Çıkış yap',
+    'hero.badge':'Bağımsız yetenek pazaryeri',
+    'hero.title1':'Projeniz için','hero.title2':'mükemmel hizmeti bulun',
+    'hero.sub':'Tasarım, kod, pazarlama, metin... Binlerce nitelikli freelancer çalışmaya hazır.',
+    'hero.cta1':'🚀 Hizmetleri keşfet','hero.cta2':'Satıcı ol',
+    'stat.services':'Aktif hizmetler','stat.sellers':'Doğrulanmış satıcılar',
+    'stat.orders':'Tamamlanan siparişler','stat.rating':'Ortalama puan',
+    'cat.tag':'Kategoriler','cat.title':'Alana göre keşfet','cat.sub':'Her uzmanlıkta binlerce hizmet',
+    'feat.tag':'Öne çıkan','feat.title':'Popüler hizmetler','feat.more':'Tüm hizmetleri görüntüle →',
+    'filter.all':'Tümü','filter.design':'Tasarım','filter.dev':'Web Geliştirme','filter.marketing':'Pazarlama','filter.video':'Video',
+    'sort.popular':'En popüler','sort.recent':'En yeni','sort.price_asc':'Fiyat artan','sort.price_desc':'Fiyat azalan','sort.rating':'En yüksek puanlı',
+    'sell.tag':'Yetenekler','sell.title':'Popüler satıcılar','sell.sub':'Topluluk tarafından doğrulanmış profesyoneller',
+    'how.tag':'Basit & Hızlı','how.title':'Nasıl çalışır?',
+    'trust.tag':'Güvenlik','trust.title':'Neden güvenmelisiniz?',
+    'cta.title':'Bugün kazanmaya başlayın','cta.sub':'Satıcı profilinizi oluşturun, hizmetlerinizi yayınlayın.','cta.btn':'Satıcı profilimi oluştur →',
+    'footer.about':'Yetenekleri ve girişimcileri birbirine bağlayan mikro hizmet platformu.',
+    'footer.explore':'Keşfet','footer.company':'Şirket','footer.support':'Destek',
+    'footer.about_us':'Hakkımızda','footer.blog':'Blog','footer.careers':'Kariyer','footer.press':'Basın','footer.admin':'Yönetici ⚙️',
+    'footer.help':'Yardım merkezi','footer.contact':'İletişim','footer.terms':'Koşullar','footer.privacy':'Gizlilik','footer.fees':'Ücretlerimiz',
+    'footer.rights':'Tüm hakları saklıdır.',
+    'tab.login':'Giriş yap','tab.register':'Kayıt ol',
+    'form.email':'E-posta','form.password':'Şifre','form.forgot':'Şifremi unuttum?',
+    'form.login_btn':'Giriş yap','form.no_account':"Hesabınız yok mu?",'form.sign_up':'Kayıt ol',
+    'form.firstname':'Ad','form.lastname':'Soyad','form.username':'Kullanıcı adı',
+    'form.role':'İstiyorum:','role.buyer':'Hizmet satın al','role.seller':'Hizmetlerimi sat','role.both':'Her ikisi de',
+    'form.register_btn':'Hesap oluştur','form.terms_accept':'Kaydolarak şartlarımızı kabul etmiş olursunuz.',
+    'price.from':'Başlangıç','order.btn':'Sipariş ver',
+    'how.step1.title':'Bir hizmet seçin','how.step1.desc':'Tüm kategorilerde binlerce hizmete göz atın.',
+    'how.step2.title':'Güvenle sipariş verin','how.step2.desc':'Güvenli ödeme. Paranız teslimata kadar tutulur.',
+    'how.step3.title':'Çalışmanızı alın','how.step3.desc':'Satıcı zamanında teslim eder. Onaylarsınız ve ödemeyi serbest bırakırsınız.',
+    'trust.t1':'Güvenli ödeme','trust.d1':'Paranız teslim onaylanana kadar korunur.',
+    'trust.t2':'Doğrulanmış satıcılar','trust.d2':'Tüm satıcılar topluluk tarafından doğrulanmış ve puanlanmıştır.',
+    'trust.t3':'7/24 Destek','trust.d3':'Ekibimiz her zaman size yardımcı olmaya hazır.',
+    'trust.t4':'Memnuniyet garantisi','trust.d4':'Hizmet uygun değilse tam iade.',
+    'search.placeholder':'Hizmet ara...','orders':'sipariş',
+  }
+};
+
+let currentLang = 'fr';
+let currentCurr = 'USD';
+let currentSym  = '$';
+let currentRate = 1;
+
+function t(key) { return (TRANSLATIONS[currentLang]||TRANSLATIONS.fr)[key] || key; }
+
+function applyTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const txt = t(key);
+    if (txt) el.textContent = txt;
+  });
+  document.getElementById('searchInput').placeholder = t('search.placeholder');
+}
+
+/* ──────────────────────────────────────
+   LANGUE
+────────────────────────────────────── */
+function setLang(lang, flag, code, dir) {
+  currentLang = lang;
+  document.getElementById('currentFlag').textContent = flag;
+  document.getElementById('currentLang').textContent = code;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = dir;
+  document.body.style.fontFamily = lang === 'ar' ? 'Cairo, sans-serif' : 'Sora, Nunito, sans-serif';
+  closeAllDropdowns();
+  applyTranslations();
+  renderAll();
+  showToast('info', flag + ' ' + code);
+}
+
+function toggleLangMenu(btn) {
+  const m = document.getElementById('langMenu');
+  closeAllDropdowns();
+  m.classList.toggle('open');
+}
+
+/* ──────────────────────────────────────
+   DEVISE
+────────────────────────────────────── */
+function setCurr(code, sym, rate) {
+  currentCurr = code;
+  currentSym  = sym;
+  currentRate = rate;
+  document.getElementById('currentCurrSym').textContent = sym;
+  document.getElementById('currentCurr').textContent = code;
+  closeAllDropdowns();
+  renderGigs();
+  showToast('info', sym + ' ' + code);
+}
+
+function toggleCurrMenu(btn) {
+  const m = document.getElementById('currMenu');
+  closeAllDropdowns();
+  m.classList.toggle('open');
+}
+
+function fmtPrice(usd) {
+  const v = (usd * currentRate).toFixed(2);
+  return currentSym + ' ' + parseFloat(v).toLocaleString();
+}
+
+/* ──────────────────────────────────────
+   DONNÉES DEMO
+────────────────────────────────────── */
+const CATEGORIES_DATA = [
+  {id:1,icon:'🎨',color:'#f59e0b',count:1240,key:'design'},
+  {id:2,icon:'💻',color:'#6366f1',count:2100,key:'dev'},
+  {id:3,icon:'📣',color:'#10b981',count:890,key:'marketing'},
+  {id:4,icon:'✍️',color:'#3b82f6',count:760,key:'writing'},
+  {id:5,icon:'🎬',color:'#ec4899',count:540,key:'video'},
+  {id:6,icon:'🎵',color:'#8b5cf6',count:320,key:'audio'},
+  {id:7,icon:'🔍',color:'#f97316',count:430,key:'seo'},
+  {id:8,icon:'🎓',color:'#14b8a6',count:290,key:'training'},
+  {id:9,icon:'🤖',color:'#64748b',count:180,key:'ai'},
+  {id:10,icon:'🛒',color:'#ef4444',count:410,key:'ecommerce'},
+];
+
+const CATS_NAMES = {
+  fr:['Design Graphique','Développement Web','Marketing Digital','Rédaction & Traduction','Vidéo & Animation','Audio & Musique','SEO','Formation','Data & IA','E-commerce'],
+  en:['Graphic Design','Web Development','Digital Marketing','Writing & Translation','Video & Animation','Audio & Music','SEO','Training','Data & AI','E-commerce'],
+  ar:['تصميم جرافيكي','تطوير الويب','التسويق الرقمي','الكتابة والترجمة','الفيديو والرسوم','الصوت والموسيقى','SEO','التدريب','البيانات والذكاء الاصطناعي','التجارة الإلكترونية'],
+  tr:['Grafik Tasarım','Web Geliştirme','Dijital Pazarlama','Yazarlık & Çeviri','Video & Animasyon','Ses & Müzik','SEO','Eğitim','Veri & Yapay Zeka','E-ticaret'],
+};
+
+const GIGS_DATA = [
+  {id:1,title_fr:"Je vais créer un logo professionnel et moderne",title_en:"I will create a professional modern logo",title_ar:"سأصمم لك شعاراً احترافياً وعصرياً",title_tr:"Profesyonel modern logo tasarlayacağım",seller:'amine_dev',avatar:'A',verified:true,pro:true,rating:4.9,reviews:127,price:15,cat:'design',country:'🇹🇳',color:'#6366f1'},
+  {id:2,title_fr:"Je vais développer votre site WordPress responsive",title_en:"I will develop your responsive WordPress website",title_ar:"سأطوّر موقعك على ووردبريس",title_tr:"WordPress sitenizi responsive olarak geliştireceğim",seller:'sara_design',avatar:'S',verified:true,pro:false,rating:4.8,reviews:89,price:50,cat:'dev',country:'🇲🇦',color:'#f59e0b'},
+  {id:3,title_fr:"Je vais gérer vos réseaux sociaux (FB, IG, TikTok)",title_en:"I will manage your social media accounts",title_ar:"سأدير حسابات التواصل الاجتماعي",title_tr:"Sosyal medya hesaplarınızı yöneteceğim",seller:'karim_seo',avatar:'K',verified:true,pro:false,rating:4.7,reviews:54,price:25,cat:'marketing',country:'🇹🇷',color:'#10b981'},
+  {id:4,title_fr:"Je vais créer une intro vidéo animée pour votre marque",title_en:"I will create an animated intro for your brand",title_ar:"سأصنع مقدمة فيديو متحركة لعلامتك",title_tr:"Markanız için animasyonlu intro yapacağım",seller:'amine_dev',avatar:'A',verified:true,pro:true,rating:5.0,reviews:42,price:20,cat:'video',country:'🇹🇳',color:'#ec4899'},
+  {id:5,title_fr:"Je vais rédiger des articles SEO optimisés",title_en:"I will write SEO-optimized articles",title_ar:"سأكتب مقالات مُحسَّنة لمحركات البحث",title_tr:"SEO optimize edilmiş makaleler yazacağım",seller:'sara_design',avatar:'S',verified:true,pro:false,rating:4.6,reviews:73,price:10,cat:'marketing',country:'🇲🇦',color:'#3b82f6'},
+  {id:6,title_fr:"Je vais créer votre application mobile React Native",title_en:"I will build your React Native mobile app",title_ar:"سأطوّر تطبيق موبايل بـ React Native",title_tr:"React Native mobil uygulamanızı geliştireceğim",seller:'karim_seo',avatar:'K',verified:true,pro:false,rating:4.9,reviews:31,price:120,cat:'dev',country:'🇹🇷',color:'#8b5cf6'},
+  {id:7,title_fr:"Je vais traduire vos textes en arabe, français, anglais",title_en:"I will translate your texts (AR/FR/EN/TR)",title_ar:"سأترجم نصوصك إلى العربية والفرنسية والإنجليزية",title_tr:"Metinlerinizi çevireceğim (AR/FR/EN/TR)",seller:'amine_dev',avatar:'A',verified:true,pro:true,rating:4.8,reviews:96,price:8,cat:'design',country:'🇹🇳',color:'#f97316'},
+  {id:8,title_fr:"Je vais optimiser le SEO de votre site web",title_en:"I will optimize your website SEO",title_ar:"سأحسّن محركات البحث لموقعك",title_tr:"Web sitenizin SEO'sunu optimize edeceğim",seller:'sara_design',avatar:'S',verified:true,pro:false,rating:4.7,reviews:61,price:35,cat:'marketing',country:'🇲🇦',color:'#6366f1'},
+];
+
+const SELLERS_DATA = [
+  {name:'Amine Trabelsi',username:'amine_dev',avatar:'A',flag:'🇹🇳',role_fr:'Développeur Full Stack',role_en:'Full Stack Developer',role_ar:'مطور فول ستاك',role_tr:'Full Stack Geliştirici',rating:4.9,orders:127,skills:['React','Node.js','WordPress'],color:'#6366f1'},
+  {name:'Sara Benali',username:'sara_design',avatar:'S',flag:'🇲🇦',role_fr:'Designer UX/UI',role_en:'UX/UI Designer',role_ar:'مصممة UX/UI',role_tr:'UX/UI Tasarımcı',rating:4.8,orders:89,skills:['Figma','Photoshop','Illustrator'],color:'#ec4899'},
+  {name:'Karim Yılmaz',username:'karim_seo',avatar:'K',flag:'🇹🇷',role_fr:'Expert SEO & Marketing',role_en:'SEO & Marketing Expert',role_ar:'خبير SEO وتسويق',role_tr:'SEO & Pazarlama Uzmanı',rating:4.7,orders:54,skills:['SEO','Google Ads','Content'],color:'#10b981'},
+  {name:'Leila Mansouri',username:'leila_video',avatar:'L',flag:'🇩🇿',role_fr:'Motion Designer',role_en:'Motion Designer',role_ar:'مصممة موشن',role_tr:'Motion Tasarımcı',rating:4.9,orders:43,skills:['After Effects','Premiere','3D'],color:'#f59e0b'},
+];
+
+/* ──────────────────────────────────────
+   RENDU
+────────────────────────────────────── */
+let activeFilter = 'all';
+
+function renderCategories() {
+  const names = CATS_NAMES[currentLang] || CATS_NAMES.fr;
+  const grid = document.getElementById('categoriesGrid');
+  grid.innerHTML = CATEGORIES_DATA.map((c,i) => `
+    <div class="cat-card" style="--cat-color:${c.color}" onclick="filterGigs(null,'${c.key}')">
+      <div class="cat-icon">${c.icon}</div>
+      <div class="cat-name">${names[i]||''}</div>
+      <div class="cat-count">${c.count.toLocaleString()} ${t('stat.services')||'services'}</div>
+    </div>`).join('');
+
+  document.getElementById('footerCats').innerHTML = names.slice(0,6).map(n =>
+    `<a class="footer-link">${n}</a>`).join('');
+}
+
+function renderGigs() {
+  const grid = document.getElementById('gigsGrid');
+  const filtered = activeFilter === 'all' ? GIGS_DATA : GIGS_DATA.filter(g => g.cat === activeFilter);
+  const titleKey = `title_${currentLang}`;
+  grid.innerHTML = filtered.map(g => `
+    <div class="gig-card" onclick="viewGig(${g.id})">
+      <div class="gig-thumbnail">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,${g.color}22,${g.color}44);display:flex;align-items:center;justify-content:center;font-size:3rem;">${g.cat==='design'?'🎨':g.cat==='dev'?'💻':g.cat==='marketing'?'📣':'🎬'}</div>
+        <div class="gig-badge">⭐ TOP</div>
+        <div class="gig-fav" onclick="toggleFav(event,${g.id})">🤍</div>
+      </div>
+      <div class="gig-body">
+        <div class="gig-seller">
+          <div class="gig-seller-avatar" style="background:${g.color}">${g.avatar}</div>
+          <span class="gig-seller-name">${g.seller}</span>
+          ${g.verified?'<span class="gig-seller-verified">✓</span>':''}
+          ${g.pro?'<span class="gig-seller-pro">PRO</span>':''}
+          <span style="margin-left:auto;font-size:.8rem;">${g.flag}</span>
+        </div>
+        <div class="gig-title">${g[titleKey]||g.title_fr}</div>
+        <div class="gig-rating">
+          <span class="stars">${'★'.repeat(Math.floor(g.rating))}${'☆'.repeat(5-Math.floor(g.rating))}</span>
+          <strong>${g.rating}</strong>
+          <span>(${g.reviews} ${t('orders')||'commandes'})</span>
+        </div>
+        <div class="gig-footer">
+          <div class="gig-price"><span>${t('price.from')}</span> <strong>${fmtPrice(g.price)}</strong></div>
+          <button class="btn btn-primary btn-sm" onclick="orderGig(event,${g.id})">${t('order.btn')}</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderSellers() {
+  const roleKey = `role_${currentLang}`;
+  document.getElementById('sellersGrid').innerHTML = SELLERS_DATA.map(s => `
+    <div class="seller-card">
+      <div class="seller-avatar" style="background:${s.color}">
+        ${s.avatar}
+        <div class="online-dot"></div>
+      </div>
+      <div class="seller-name">${s.name} ${s.flag}</div>
+      <div class="seller-role">${s[roleKey]||s.role_fr}</div>
+      <div class="seller-meta">
+        <div class="seller-meta-item"><strong>⭐${s.rating}</strong><span>${t('stat.rating')||'Note'}</span></div>
+        <div class="seller-meta-item"><strong>${s.orders}</strong><span>${t('orders')||'commandes'}</span></div>
+      </div>
+      <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;">
+        ${s.skills.map(sk=>`<span class="badge badge-primary">${sk}</span>`).join('')}
+      </div>
+      <button class="btn btn-outline btn-block btn-sm">Voir le profil</button>
+    </div>`).join('');
+}
+
+function renderHow() {
+  const steps = [
+    {icon:'🔍',title:t('how.step1.title'),desc:t('how.step1.desc'),num:'01'},
+    {icon:'💳',title:t('how.step2.title'),desc:t('how.step2.desc'),num:'02'},
+    {icon:'✅',title:t('how.step3.title'),desc:t('how.step3.desc'),num:'03'},
+  ];
+  document.getElementById('howGrid').innerHTML = steps.map(s => `
+    <div class="trust-item" style="flex-direction:column;text-align:center;padding:36px 24px;">
+      <div style="font-size:.75rem;font-weight:800;color:var(--primary-light);letter-spacing:.15em;margin-bottom:10px;">${s.num}</div>
+      <div style="font-size:2.5rem;margin-bottom:14px;">${s.icon}</div>
+      <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:8px;">${s.title}</h3>
+      <p style="font-size:.875rem;color:var(--text-muted);line-height:1.6;">${s.desc}</p>
+    </div>`).join('');
+}
+
+function renderTrust() {
+  const items = [
+    {icon:'🔒',color:'purple',t:t('trust.t1'),d:t('trust.d1')},
+    {icon:'✅',color:'gold',  t:t('trust.t2'),d:t('trust.d2')},
+    {icon:'💬',color:'blue',  t:t('trust.t3'),d:t('trust.d3')},
+    {icon:'💯',color:'green', t:t('trust.t4'),d:t('trust.d4')},
+  ];
+  document.getElementById('trustGrid').innerHTML = items.map(i => `
+    <div class="trust-item">
+      <div class="trust-icon ${i.color}">${i.icon}</div>
+      <div class="trust-text"><h4>${i.t}</h4><p>${i.d}</p></div>
+    </div>`).join('');
+}
+
+function renderAll() {
+  renderCategories();
+  renderGigs();
+  renderSellers();
+  renderHow();
+  renderTrust();
+}
+
+/* ──────────────────────────────────────
+   INTERACTIONS
+────────────────────────────────────── */
+function filterGigs(btn, cat) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+  renderGigs();
+  if (cat !== 'all') document.getElementById('gigsGrid').scrollIntoView({behavior:'smooth'});
+}
+
+function sortGigs(val) { renderGigs(); }
+function loadMore() { showToast('info', '🔄 Chargement...'); }
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  if (q) showToast('info', '🔍 Recherche : ' + q);
+}
+function viewGig(id)   { showToast('info', '📋 Service #' + id); }
+function orderGig(e,id){ e.stopPropagation(); openModal('login'); }
+function toggleFav(e,id){ e.stopPropagation(); const el=e.currentTarget; el.classList.toggle('active'); el.textContent = el.classList.contains('active')?'❤️':'🤍'; }
+function scrollTo(sel) { document.querySelector(sel)?.scrollIntoView({behavior:'smooth'}); }
+
+/* ──────────────────────────────────────
+   AUTH MODAL
+────────────────────────────────────── */
+function openModal(tab='login') {
+  document.getElementById('authModal').classList.add('open');
+  switchTab(tab);
+}
+function closeModal() { document.getElementById('authModal').classList.remove('open'); }
+function closeModalBg(e) { if (e.target.id === 'authModal') closeModal(); }
+function switchTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('loginTab').classList.toggle('active', isLogin);
+  document.getElementById('registerTab').classList.toggle('active', !isLogin);
+  document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+  document.getElementById('registerForm').classList.toggle('hidden', isLogin);
+  document.getElementById('modalTitle').textContent = isLogin ? t('tab.login') : t('tab.register');
+}
+function doLogin() {
+  const email = document.getElementById('loginEmail').value;
+  const pass  = document.getElementById('loginPass').value;
+  if (!email || !pass) { showToast('error', '⚠️ Remplissez tous les champs'); return; }
+  // Simulation : connexion admin demo
+  if (email === 'admin@micropro.com' && pass === 'Admin@2024') {
+    closeModal(); fakeLogin('Admin','#f59e0b'); showToast('success','✅ Connecté en tant qu\'Admin !');
+    return;
+  }
+  closeModal(); fakeLogin(email.split('@')[0],'#6366f1'); showToast('success','✅ Connexion réussie !');
+}
+function doRegister() {
+  const email = document.getElementById('regEmail').value;
+  const user  = document.getElementById('regUser').value;
+  if (!email || !user) { showToast('error','⚠️ Remplissez tous les champs'); return; }
+  closeModal(); fakeLogin(user,'#10b981'); showToast('success','🎉 Compte créé avec succès !');
+}
+function fakeLogin(username, color) {
+  document.getElementById('guestBtns').classList.add('hidden');
+  document.getElementById('userMenu').classList.remove('hidden');
+  const btn = document.getElementById('avatarBtn');
+  btn.textContent = username.charAt(0).toUpperCase();
+  btn.style.background = color;
+}
+function logout() {
+  document.getElementById('guestBtns').classList.remove('hidden');
+  document.getElementById('userMenu').classList.add('hidden');
+  closeAllDropdowns();
+  showToast('info','👋 Déconnecté');
+}
+function toggleUserMenu() { document.getElementById('userDropdown').classList.toggle('open'); }
+function showPage(p) { closeAllDropdowns(); showToast('info','📄 Page : ' + p); }
+
+/* ──────────────────────────────────────
+   DROPDOWNS
+────────────────────────────────────── */
+function closeAllDropdowns() {
+  document.querySelectorAll('.dropdown').forEach(d => d.classList.remove('open'));
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.user-menu') && !e.target.closest('.nav-selectors')) closeAllDropdowns();
+});
+
+/* ──────────────────────────────────────
+   TOASTS
+────────────────────────────────────── */
+function showToast(type, msg) {
+  const container = document.getElementById('toastContainer');
+  const icons = {success:'✅',error:'❌',info:'ℹ️'};
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span class="toast-icon">${icons[type]||'💬'}</span><span class="toast-msg">${msg}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => toast.remove(), 3500);
+}
+
+/* ──────────────────────────────────────
+   PARTICULES HERO
+────────────────────────────────────── */
+function createParticles() {
+  const container = document.getElementById('particles');
+  const colors = ['rgba(124,58,237,.4)','rgba(236,72,153,.3)','rgba(16,185,129,.25)','rgba(245,158,11,.3)'];
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 8 + 4;
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      left:${Math.random()*100}%;
+      bottom:${Math.random()*30}%;
+      animation-duration:${Math.random()*8+6}s;
+      animation-delay:${Math.random()*4}s;
+    `;
+    container.appendChild(p);
+  }
+}
+
+/* ──────────────────────────────────────
+   INIT
+────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  createParticles();
+  renderAll();
+  applyTranslations();
+  document.getElementById('searchInput').addEventListener('keydown', e => { if (e.key==='Enter') doSearch(); });
+});
+</script>
+
+</body>
+</html>
